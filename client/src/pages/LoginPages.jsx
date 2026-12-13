@@ -17,7 +17,82 @@ function Wordmark({ color = '#3b82f6', textColor = '#fff' }) {
     </div>
   );
 }
+function BackLink({ tone = 'muted' }) {
+  const color = tone === 'muted' ? '#8ca0ae' : '#6b7280';
+  return (
+    <Link to="/portal" style={{
+      display: 'inline-flex', alignItems: 'center', gap: 8,
+      color, textDecoration: 'none', fontSize: 13, fontWeight: 500,
+    }}>
+      <ArrowLeft size={15} />
+      All workspaces
+    </Link>
+  );
+}
 
+const inputBase = {
+  width: '100%', boxSizing: 'border-box',
+  minHeight: 42, padding: '0 12px', borderRadius: 8,
+  border: '1px solid #cfd7df', background: '#fff',
+  color: '#1f2937', fontSize: 14, outline: 'none',
+};
+
+function Input({ accent, type = 'text', ...props }) {
+  return (
+    <input
+      {...props}
+      type={type}
+      style={{
+        ...inputBase,
+        borderColor: '#d3dbe3',
+        boxShadow: 'none',
+      }}
+      onFocus={e => {
+        e.target.style.borderColor = accent;
+        e.target.style.boxShadow = `0 0 0 3px ${accent}22`;
+      }}
+      onBlur={e => {
+        e.target.style.borderColor = '#d3dbe3';
+        e.target.style.boxShadow = 'none';
+      }}
+    />
+  );
+}
+
+function ErrorMsg({ message }) {
+  if (!message) return null;
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'flex-start', gap: 8,
+      padding: '10px 12px', borderRadius: 8,
+      border: '1px solid #f1c7c5', background: '#fff4f1',
+      color: '#a64a43', fontSize: 13, lineHeight: 1.5,
+    }}>
+      <AlertCircle size={15} style={{ marginTop: 1 }} />
+      <span>{message}</span>
+    </div>
+  );
+}
+
+function SubmitButton({ accent, busy, children }) {
+  return (
+    <button
+      type="submit"
+      disabled={busy}
+      style={{
+        width: '100%', minHeight: 42, border: 'none', borderRadius: 8,
+        background: accent, color: '#fff', fontWeight: 700,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+        cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.8 : 1,
+        fontSize: 14, boxShadow: '0 10px 18px rgba(21, 94, 117, 0.15)',
+      }}
+    >
+      {busy ? <Loader size={15} className="spinner" /> : null}
+      <span>{busy ? 'Please wait...' : children}</span>
+      {!busy ? <ArrowRight size={16} /> : null}
+    </button>
+  );
+}
 
 
 function AdminLogin() {
