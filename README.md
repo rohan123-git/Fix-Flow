@@ -213,6 +213,4 @@ FixFlow/
     └── server.js
 ```
 
-## License
 
-MIT
